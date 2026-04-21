@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Titan Voice - Pro Edition",
+  "version": "2.2.0",
+  "description": "Professional Speech-to-Text Dictation (Voice In Clone)",
+  "permissions": ["activeTab", "storage", "contextMenus", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Titan Voice Settings",
+    "default_icon": {
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }],
+  "commands": {
+    "toggle-voice": {
+      "suggested_key": {
+        "default": "Alt+R",
+        "mac": "Command+Shift+K" 
+      },
+      "description": "Start/Stop Dictation"
+    }
+  },
+  "icons": {
+    "128": "icon128.png"
+  }
+}
